@@ -1,0 +1,231 @@
+{
+ "generated_utc": "2026-12-26T18:01:48+00:00",
+ "windows": 33292,
+ "counts": {
+  "PASS": 3,
+  "WARN": 3,
+  "INFO": 6
+ },
+ "checks": [
+  {
+   "name": "No duplicate windows",
+   "status": "PASS",
+   "detail": "33,292 windows, 0 duplicate tickers, 0 duplicate close times"
+  },
+  {
+   "name": "Complete 15-minute schedule",
+   "status": "WARN",
+   "detail": "473 windows missing in 47 gaps (largest: 38 after 2026-05-10 04:00 UTC; 12 after 2026-02-26 07:00 UTC; 12 after 2026-03-05 07:00 UTC). Usually exchange downtime or markets Kalshi voided; rerun history.py to fill recent ones."
+  },
+  {
+   "name": "Result matches settlement \u2265 price to beat",
+   "status": "PASS",
+   "detail": "all 32,757 checkable windows agree; 535 windows lack a price to beat or settlement"
+  },
+  {
+   "name": "Chain: price to beat = previous settlement",
+   "status": "WARN",
+   "detail": "32,710 of 32,711 back-to-back pairs match exactly (100.00%); largest breaks: KXSOL15M-26MAY190530-30 (+$0.006)"
+  },
+  {
+   "name": "Prices are sane",
+   "status": "WARN",
+   "detail": "price to beat ranges $53.068\u2013$147.926; 17 windows moved more than 3% in 15 minutes; 535 missing or zero values"
+  },
+  {
+   "name": "Independent price source (Coinbase)",
+   "status": "PASS",
+   "detail": "Coinbase agreed on direction in 94.9% of 99 sampled windows and 100.0% of those that finished $0.100+ from the line (under $0.050: 24/29; $0.050\u20130.100: 11/11; $0.100\u20130.200: 29/29; $0.200+: 30/30). Disagreement near the line is expected: Coinbase is one exchange, the index averages several. 1 windows had no candles."
+  },
+  {
+   "name": "Runs test (is the sequence random?)",
+   "status": "INFO",
+   "detail": "17,192 runs vs 16,646 expected (z = +5.99, p = 0.000): more switches than chance: results tend to alternate. Check that it also holds out of sample."
+  },
+  {
+   "name": "Does one result predict the next?",
+   "status": "INFO",
+   "detail": "lag-1 correlation -0.0328 (z = -5.99). Statistically non-zero, but check its size: a correlation this small moves the next window's odds by only about 1.6 percentage points, less than fees cost."
+  },
+  {
+   "name": "Hour-of-day lean holds out of sample?",
+   "status": "INFO",
+   "detail": "Split at 2026-07-04. Hours that looked significant in the first half: none; still significant, same direction, in the second half: none. Correlation of hourly leans between halves: -0.33 (negative: the leans flipped between halves, so not a stable pattern)."
+  },
+  {
+   "name": "Streak behaviour holds out of sample?",
+   "status": "INFO",
+   "detail": "after 3 Ups the next was Up 46.9% (first half, n=1,846) vs 46.8% (second half, n=1,898); after 3 Downs the next was Up 53.8% (first half, n=1,860) vs 53.4% (second half, n=1,963). For a fade-or-follow rule to pay, the same lean must show in both halves and be larger than the ~2\u20133\u00a2 per contract that spread and fees cost."
+  },
+  {
+   "name": "Kalshi price edge holds out of sample?",
+   "status": "INFO",
+   "detail": "No price level was clearly profitable after fees. 8 more showed a paper profit that sits inside its error band, so it could just be luck: buy Yes at 70\u201380\u00a2: +4.9\u00a2 \u00b17.3 (n=109); buy No at 50\u201360\u00a2: +3.6\u00a2 \u00b110.1 (n=99); buy No at 40\u201350\u00a2: +3.4\u00a2 \u00b18.9 (n=123). Most windows trade under 10\u00a2 or over 90\u00a2; there, recent results ran -0.9\u00a2 to +0.4\u00a2 per contract."
+  },
+  {
+   "name": "Chance findings to expect",
+   "status": "INFO",
+   "detail": "The report tests 35 hour, weekday and slot groups; at 95% confidence about 1.8 would look significant by luck alone. Found: 1. That's no more than luck would produce."
+  }
+ ],
+ "spot_check": [
+  {
+   "ticker": "KXSOL15M-26FEB031130-30",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26feb031130",
+   "strike": 101.2722,
+   "settle_value": 100.3943,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26FEB102015-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26feb102015",
+   "strike": 83.4662,
+   "settle_value": 83.4038,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26FEB171130-30",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26feb171130",
+   "strike": 84.5233,
+   "settle_value": 84.1432,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26FEB180530-30",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26feb180530",
+   "strike": 85.1183,
+   "settle_value": 85.0337,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26FEB251345-45",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26feb251345",
+   "strike": 88.8787,
+   "settle_value": 89.0635,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26FEB271100-00",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26feb271100",
+   "strike": 82.7265,
+   "settle_value": 82.732,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26MAR082015-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26mar082015",
+   "strike": 81.5507,
+   "settle_value": 82.1743,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26MAR120515-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26mar120515",
+   "strike": 85.936,
+   "settle_value": 85.636,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26MAR141315-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26mar141315",
+   "strike": 87.1103,
+   "settle_value": 87.0605,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26APR040430-30",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26apr040430",
+   "strike": 80.283,
+   "settle_value": 80.2918,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26APR222145-45",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26apr222145",
+   "strike": 86.2915,
+   "settle_value": 86.4038,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26JUN061815-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26jun061815",
+   "strike": 61.892,
+   "settle_value": 61.6637,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26JUN241745-45",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26jun241745",
+   "strike": 67.4427,
+   "settle_value": 67.7935,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26AUG210830-30",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26aug210830",
+   "strike": 90.3885,
+   "settle_value": 90.2778,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26SEP190615-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26sep190615",
+   "strike": 111.8192,
+   "settle_value": 111.8243,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26OCT090945-45",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26oct090945",
+   "strike": 110.1183,
+   "settle_value": 109.3175,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26OCT251215-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26oct251215",
+   "strike": 101.4885,
+   "settle_value": 101.4007,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26OCT292215-15",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26oct292215",
+   "strike": 93.7433,
+   "settle_value": 94.2425,
+   "result": "yes"
+  },
+  {
+   "ticker": "KXSOL15M-26NOV050245-45",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26nov050245",
+   "strike": 95.9625,
+   "settle_value": 95.851,
+   "result": "no"
+  },
+  {
+   "ticker": "KXSOL15M-26DEC260345-45",
+   "url": "https://kalshi.com/markets/kxsol15m/solana-15-minutes/kxsol15m-26dec260345",
+   "strike": 59.8297,
+   "settle_value": 59.923,
+   "result": "yes"
+  }
+ ],
+ "coinbase_buckets": {
+  "under $0.050": [
+   29,
+   24
+  ],
+  "$0.050\u20130.100": [
+   11,
+   11
+  ],
+  "$0.100\u20130.200": [
+   29,
+   29
+  ],
+  "$0.200+": [
+   30,
+   30
+  ]
+ }
+}
